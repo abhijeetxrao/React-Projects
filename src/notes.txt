@@ -1,0 +1,20 @@
+<div className='text-center text-xl'>
+        {AccordionData.map((data)=>
+        <div>
+          <div onClick={()=>handleSingleSelection(data.id)}>
+            <h3>{data.title}</h3>
+            <span>+</span>
+          </div>
+          {open===data.id?
+            <div>{data.description}</div>
+          :null}
+        </div>)}
+      </div>
+
+
+      function Accordian() {
+  const [open,setopen] = useState(0);
+
+  function handleSingleSelection(titleId){
+    setopen(titleId);
+  }
